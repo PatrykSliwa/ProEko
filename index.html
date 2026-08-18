@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="pl" class="zone-bud">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strefa budowlana — ProEko Consulting</title>
+<meta name="description" content="Remonty, termomodernizacja, elektryka, hydraulika i prace wykończeniowe w Szczecinie i okolicach.">
+<meta name="theme-color" content="#0e222d">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Strefa budowlana — ProEko Consulting">
+<meta property="og:description" content="Remonty, termomodernizacja, elektryka, hydraulika i prace wykończeniowe w Szczecinie i okolicach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   ProEko Consulting — design system
+   Navy base + per-zone accent (green = fotowoltaika, amber = budowlanka)
+   No framework. No icon font. Inline SVG only.
+   ========================================================================== */
+
+:root{
+  /* Brand */
+  --navy-900:#0e222d;
+  --navy-800:#16323f;
+  --navy:#204051;
+  --navy-600:#2c5768;
+  --navy-400:#4a7488;
+
+  /* Zone accents */
+  --pv:#7cbf3f;          /* on dark  — 4.9:1 on navy */
+  --pv-ink:#467d12;      /* on light — 4.9:1 on white */
+  --pv-soft:#eef7e4;
+  --bud:#6bb2ec;         /* on dark  — blue accent, 5.9:1 on navy-800 */
+  --bud-ink:#1a6aad;     /* on light — blue accent, 5.7:1 on white */
+  --bud-soft:#e8f2fb;
+
+  /* Neutrals */
+  --white:#ffffff;
+  --paper:#f7f9fa;
+  --paper-2:#eef2f4;
+  --line:#dde5e9;
+  --line-dark:rgba(255,255,255,.16);
+  --ink:#14212b;
+  --ink-2:#4a5b68;
+  --ink-on-dark:#ffffff;
+  --ink-on-dark-2:#b9cbd6;
+
+  /* Type */
+  --font-h:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-b:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  /* Space */
+  --gap:clamp(1rem,3vw,1.75rem);
+  --section-y:clamp(3.5rem,8vw,6.5rem);
+  --wrap:1200px;
+
+  /* Shape */
+  --r-sm:10px;
+  --r:16px;
+  --r-lg:24px;
+  --shadow-1:0 1px 2px rgba(16,40,52,.06),0 4px 12px rgba(16,40,52,.06);
+  --shadow-2:0 2px 4px rgba(16,40,52,.06),0 12px 32px rgba(16,40,52,.10);
+  --shadow-3:0 24px 60px rgba(10,28,38,.22);
+
+  /* Active accent — overridden per zone */
+  --accent:var(--pv);
+  --accent-ink:var(--pv-ink);
+  --accent-soft:var(--pv-soft);
+}
+
+.zone-bud{--accent:var(--bud);--accent-ink:var(--bud-ink);--accent-soft:var(--bud-soft);}
+.zone-pv{--accent:var(--pv);--accent-ink:var(--pv-ink);--accent-soft:var(--pv-soft);}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+
+body{
+  margin:0;
+  font-family:var(--font-b);
+  font-size:clamp(1rem,.97rem + .15vw,1.0625rem);
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{font-family:var(--font-h);font-weight:800;line-height:1.12;letter-spacing:-.022em;margin:0;color:inherit;}
+h1{font-size:clamp(2.4rem,1.4rem + 4.4vw,4.4rem);}
+h2{font-size:clamp(1.85rem,1.3rem + 2.2vw,2.85rem);}
+h3{font-size:clamp(1.15rem,1.05rem + .5vw,1.4rem);letter-spacing:-.015em;}
+p{margin:0;}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+
+.wrap{width:min(100% - 2.5rem,var(--wrap));margin-inline:auto;}
+@media (max-width:600px){.wrap{width:min(100% - 2rem,var(--wrap));}}
+
+.section{padding-block:var(--section-y);}
+.section--paper{background:var(--paper);}
+.section--navy{background:var(--navy);color:var(--ink-on-dark);}
+.section--navy p{color:var(--ink-on-dark-2);}
+
+/* ---------- eyebrow / heads ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:var(--font-h);font-weight:700;font-size:.75rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);
+  margin:0 0 .9rem;
+}
+.eyebrow::before{content:"";width:1.75rem;height:2px;background:var(--accent);border-radius:2px;}
+.section--navy .eyebrow{color:var(--accent);}
+
+.head{max-width:62ch;margin-bottom:clamp(2rem,4vw,3.25rem);}
+.head p{margin-top:1rem;font-size:1.075rem;color:var(--ink-2);}
+.section--navy .head p{color:var(--ink-on-dark-2);}
+.head--center{margin-inline:auto;text-align:center;}
+.head--center .eyebrow{justify-content:center;}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  font-family:var(--font-h);font-weight:700;font-size:.975rem;line-height:1;
+  padding:.95rem 1.6rem;border-radius:999px;border:2px solid transparent;
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease;
+}
+.btn svg{width:1.05em;height:1.05em;flex:none;}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(0);}
+.btn--primary{background:var(--accent);color:var(--navy-900);box-shadow:0 8px 20px rgba(0,0,0,.18);}
+.btn--primary:hover{box-shadow:0 12px 26px rgba(0,0,0,.24);}
+.btn--dark{background:var(--navy);color:#fff;}
+.btn--dark:hover{background:var(--navy-800);}
+.btn--ghost{border-color:rgba(255,255,255,.4);color:#fff;}
+.btn--ghost:hover{border-color:#fff;background:rgba(255,255,255,.08);}
+.btn--outline{border-color:var(--line);color:var(--ink);background:#fff;}
+.btn--outline:hover{border-color:var(--navy);}
+.btn--sm{padding:.7rem 1.15rem;font-size:.875rem;}
+
+.link-arrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-family:var(--font-h);font-weight:700;font-size:.95rem;
+  color:var(--accent-ink);text-decoration:none;
+}
+.link-arrow svg{width:.95em;height:.95em;transition:transform .2s ease;}
+.link-arrow:hover svg{transform:translateX(4px);}
+.section--navy .link-arrow{color:var(--accent);}
+
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px;}
+
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--ink);padding:.75rem 1.15rem;z-index:200;border-radius:0 0 var(--r-sm) 0;font-weight:700;}
+.skip:focus{left:0;}
+
+/* ---------- header ---------- */
+.site-header{
+  position:fixed;inset:0 0 auto;z-index:100;
+  transition:background-color .3s ease,box-shadow .3s ease,border-color .3s ease;
+  border-bottom:1px solid transparent;
+}
+.site-header__inner{display:flex;align-items:center;gap:1.25rem;height:78px;}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-right:auto;flex:none;}
+.brand img{height:42px;width:auto;}
+.brand__txt{display:none;font-family:var(--font-h);font-weight:800;font-size:1.02rem;letter-spacing:-.02em;color:#fff;line-height:1.15;}
+.brand__txt span{display:block;font-size:.68rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-on-dark-2);}
+@media (min-width:900px){.brand__txt{display:block;}}
+
+.nav{display:none;align-items:center;gap:.35rem;}
+@media (min-width:1000px){.nav{display:flex;}}
+.nav a{
+  font-family:var(--font-h);font-weight:600;font-size:.94rem;color:rgba(255,255,255,.86);
+  text-decoration:none;padding:.55rem .8rem;border-radius:999px;transition:color .18s,background-color .18s;
+}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.1);}
+.nav a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.14);}
+.header-cta{display:none;}
+@media (min-width:1000px){.header-cta{display:inline-flex;margin-left:.5rem;}}
+
+.site-header.is-stuck{background:rgba(14,34,45,.92);backdrop-filter:blur(14px);border-bottom-color:var(--line-dark);box-shadow:0 6px 24px rgba(0,0,0,.22);}
+.site-header.is-stuck .site-header__inner{height:66px;}
+
+.burger{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-left:auto;width:44px;height:44px;border-radius:12px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;cursor:pointer;
+}
+@media (min-width:1000px){.burger{display:none;}}
+.burger svg{width:20px;height:20px;}
+
+.mobile-nav{
+  position:fixed;inset:0;z-index:120;background:var(--navy-900);
+  display:flex;flex-direction:column;padding:1.25rem;
+  transform:translateY(-100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  visibility:hidden;
+}
+.mobile-nav.is-open{transform:none;visibility:visible;}
+.mobile-nav__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+.mobile-nav a.mn-link{
+  font-family:var(--font-h);font-weight:700;font-size:1.5rem;color:#fff;text-decoration:none;
+  padding:.85rem 0;border-bottom:1px solid var(--line-dark);
+}
+.mobile-nav .btn{margin-top:1.5rem;}
+
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;background:var(--navy-900);color:#fff;overflow:hidden;}
+.hero__media{position:absolute;inset:0;z-index:-2;}
+.hero__media img{width:100%;height:100%;object-fit:cover;}
+.hero__scrim{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(180deg,rgba(14,34,45,.86) 0%,rgba(14,34,45,.62) 38%,rgba(14,34,45,.92) 100%),
+    linear-gradient(100deg,rgba(14,34,45,.94) 0%,rgba(14,34,45,.45) 62%,rgba(14,34,45,.25) 100%);
+}
+.hero__inner{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding-block:clamp(7rem,13vw,9rem) clamp(2.5rem,5vw,4rem);position:relative;}
+.hero__intro{align-self:flex-end;max-width:36ch;text-align:right;margin-bottom:auto;
+  font-size:clamp(1.05rem,1rem + .55vw,1.45rem);line-height:1.4;color:#dbe7ee;}
+.hero__bottom{margin-top:auto;}
+@media (max-width:700px){.hero__intro{align-self:flex-start;text-align:left;margin-bottom:2.5rem;}}
+.hero__eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--font-h);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  padding:.5rem 1rem;border-radius:999px;margin-bottom:1.5rem;
+}
+.hero__eyebrow i{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);display:block;}
+.hero h1{max-width:none;font-family:var(--font-b);font-weight:400;font-size:clamp(3.4rem,1.5rem + 8vw,8.2rem);line-height:1.0;letter-spacing:-.02em;}
+.hero h1 .accent{color:var(--accent);}
+.hero__lead{margin-top:1.4rem;max-width:56ch;font-size:clamp(1.05rem,1rem + .35vw,1.25rem);color:#dbe7ee;}
+.hero__actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2.2rem;}
+
+/* hero thumbnail rail (replaces Swiper) */
+.hero__rail{display:flex;gap:.6rem;margin-top:3rem;}
+.hero__rail button{
+  width:74px;height:52px;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;
+  border:2px solid rgba(255,255,255,.28);background:none;opacity:.6;transition:opacity .2s,border-color .2s,transform .2s;
+}
+.hero__rail button img{width:100%;height:100%;object-fit:cover;}
+.hero__rail button:hover{opacity:.9;transform:translateY(-2px);}
+.hero__rail button[aria-selected="true"]{opacity:1;border-color:var(--accent);}
+.hero__media img{opacity:0;transition:opacity .6s ease;position:absolute;inset:0;}
+.hero__media img.is-active{opacity:1;}
+
+/* ---------- stat strip ---------- */
+.stats{background:var(--navy-800);color:#fff;}
+.stats__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+.stat{padding:clamp(1.6rem,3vw,2.4rem) clamp(1rem,2vw,1.75rem);border-left:1px solid var(--line-dark);}
+.stat:first-child{border-left:0;}
+@media (max-width:719px){.stat{border-left:0;border-top:1px solid var(--line-dark);}.stat:first-child{border-top:0;}}
+.stat__k{display:flex;align-items:baseline;gap:.4rem;font-family:var(--font-h);font-weight:800;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.15rem);letter-spacing:-.03em;color:var(--accent);}
+.stat__v{margin-top:.35rem;font-size:.95rem;color:var(--ink-on-dark-2);line-height:1.5;}
+
+/* ---------- zone cards (landing) ---------- */
+.zones{display:grid;gap:clamp(1.25rem,2.5vw,2rem);grid-template-columns:1fr;}
+@media (min-width:860px){.zones{grid-template-columns:1fr 1fr;}}
+.zone{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-lg);
+  min-height:clamp(400px,52vw,520px);display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(1.6rem,3vw,2.5rem);color:#fff;text-decoration:none;
+  box-shadow:var(--shadow-2);transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s;
+}
+.zone:hover{transform:translateY(-6px);box-shadow:var(--shadow-3);}
+.zone img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1);}
+.zone:hover img{transform:scale(1.05);}
+.zone::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(14,34,45,.25) 0%,rgba(14,34,45,.55) 45%,rgba(14,34,45,.93) 100%);
+}
+.zone__tag{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--font-h);font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--accent);color:var(--navy-900);padding:.45rem .85rem;border-radius:999px;margin-bottom:auto;
+}
+.zone h3{font-size:clamp(1.75rem,1.3rem + 1.8vw,2.4rem);margin-top:1.5rem;}
+.zone p{margin-top:.75rem;color:#d5e2ea;max-width:42ch;}
+.zone__cta{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;font-family:var(--font-h);font-weight:700;color:var(--accent);}
+.zone__cta svg{width:1em;height:1em;transition:transform .25s;}
+.zone:hover .zone__cta svg{transform:translateX(5px);}
+
+/* ---------- generic card grid ---------- */
+.grid{display:grid;gap:clamp(1.1rem,2.2vw,1.75rem);}
+.grid--3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.grid--2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr));}
+
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-2);border-color:transparent;}
+.card__media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--paper-2);}
+.card__media img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1);}
+.card:hover .card__media img{transform:scale(1.04);}
+.card__body{padding:clamp(1.25rem,2.4vw,1.7rem);display:flex;flex-direction:column;gap:.7rem;flex:1;}
+.card__body p{color:var(--ink-2);font-size:.99rem;}
+.card__body .link-arrow{margin-top:auto;padding-top:.5rem;}
+
+/* service card with icon */
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s;}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow-2);border-color:transparent;}
+.svc__media{position:relative;aspect-ratio:4/3;overflow:hidden;}
+.svc__media img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1);}
+.svc:hover .svc__media img{transform:scale(1.05);}
+.svc__icon{
+  position:absolute;left:1rem;bottom:1rem;width:46px;height:46px;border-radius:12px;
+  background:var(--accent);color:var(--navy-900);display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.25);
+}
+.svc__icon svg{width:22px;height:22px;}
+.svc__body{padding:1.4rem;display:flex;flex-direction:column;gap:.6rem;flex:1;}
+.svc__body p{color:var(--ink-2);font-size:.97rem;}
+.svc__body .link-arrow{margin-top:auto;padding-top:.6rem;}
+
+/* ---------- values / why us ---------- */
+.value{display:flex;gap:1.1rem;align-items:flex-start;}
+.value__ico{
+  flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent-ink);
+}
+.section--navy .value__ico{background:rgba(255,255,255,.1);color:var(--accent);}
+.value__ico svg{width:24px;height:24px;}
+.value h3{margin-bottom:.45rem;}
+.value p{color:var(--ink-2);font-size:.99rem;}
+.section--navy .value p{color:var(--ink-on-dark-2);}
+
+/* ---------- split feature ---------- */
+.split{display:grid;gap:clamp(1.75rem,4vw,3.5rem);align-items:center;grid-template-columns:1fr;}
+@media (min-width:900px){.split{grid-template-columns:1.05fr 1fr;}
+  .split--rev>*:first-child{order:2;}}
+.split__media{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-2);aspect-ratio:4/3;}
+.split__media img{width:100%;height:100%;object-fit:cover;}
+.split__badge{
+  position:absolute;left:1.25rem;bottom:1.25rem;background:rgba(14,34,45,.88);backdrop-filter:blur(8px);
+  color:#fff;padding:.85rem 1.15rem;border-radius:14px;font-family:var(--font-h);font-weight:700;font-size:.9rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.split__badge svg{width:1.1em;height:1.1em;color:var(--accent);}
+
+/* ---------- process ---------- */
+.steps{display:grid;gap:clamp(1.25rem,2.5vw,2rem);grid-template-columns:repeat(auto-fit,minmax(260px,1fr));counter-reset:s;}
+.step{position:relative;padding-top:2.75rem;}
+.step::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;top:0;left:0;width:2.4rem;height:2.4rem;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--font-h);font-weight:800;font-size:1rem;
+  background:var(--accent);color:var(--navy-900);
+}
+.step::after{content:"";position:absolute;top:1.2rem;left:3rem;right:0;height:2px;background:linear-gradient(90deg,var(--line),transparent);}
+.step:last-child::after{display:none;}
+@media (max-width:859px){.step::after{display:none;}}
+.section--navy .step::after{background:linear-gradient(90deg,var(--line-dark),transparent);}
+.step h3{margin-bottom:.5rem;}
+.step p{color:var(--ink-2);font-size:.99rem;}
+.section--navy .step p{color:var(--ink-on-dark-2);}
+
+/* ---------- gallery ---------- */
+.gallery{display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+@media (min-width:900px){
+  .gallery{grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;}
+  .gallery figure:nth-child(1){grid-column:span 2;grid-row:span 2;}
+  .gallery figure:nth-child(6){grid-column:span 2;}
+}
+.gallery figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;min-height:200px;background:var(--paper-2);}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1);}
+.gallery figure:hover img{transform:scale(1.06);}
+.gallery figcaption{
+  position:absolute;inset:auto 0 0;padding:1.5rem 1rem .9rem;color:#fff;
+  font-family:var(--font-h);font-weight:700;font-size:.98rem;
+  background:linear-gradient(180deg,transparent,rgba(14,34,45,.85));
+}
+
+/* ---------- callout ---------- */
+.callout{
+  border-radius:var(--r-lg);padding:clamp(1.5rem,3vw,2.5rem);
+  background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+  display:grid;gap:1.25rem;align-items:center;
+}
+@media (min-width:820px){.callout{grid-template-columns:1fr auto;}}
+.callout h3{margin-bottom:.5rem;}
+.callout p{color:var(--ink-2);max-width:62ch;}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;gap:clamp(1.75rem,4vw,3rem);grid-template-columns:1fr;}
+@media (min-width:900px){.contact-grid{grid-template-columns:.85fr 1.15fr;}}
+.contact-list{display:flex;flex-direction:column;gap:1.25rem;margin:0;padding:0;list-style:none;}
+.contact-list li{display:flex;gap:.9rem;align-items:flex-start;}
+.contact-list .ico{
+  flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);color:var(--accent);
+}
+.contact-list .ico svg{width:20px;height:20px;}
+.contact-list dt{font-family:var(--font-h);font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-on-dark-2);margin-bottom:.2rem;}
+.contact-list a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);}
+.contact-list a:hover{border-bottom-color:var(--accent);}
+.socials{display:flex;gap:.6rem;margin-top:1.75rem;}
+.socials a{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);color:#fff;transition:background-color .2s,transform .2s;
+}
+.socials a:hover{background:var(--accent);color:var(--navy-900);transform:translateY(-2px);}
+.socials svg{width:19px;height:19px;}
+
+.form-card{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:clamp(1.5rem,3vw,2.25rem);box-shadow:var(--shadow-3);}
+.form-grid{display:grid;gap:1rem;grid-template-columns:1fr;}
+@media (min-width:560px){.form-grid{grid-template-columns:1fr 1fr;}.form-grid .full{grid-column:1/-1;}}
+.field label{display:block;font-family:var(--font-h);font-weight:700;font-size:.82rem;margin-bottom:.4rem;color:var(--ink);}
+.field input,.field textarea{
+  width:100%;font:inherit;font-size:.98rem;color:var(--ink);
+  padding:.8rem .95rem;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--paper);
+  transition:border-color .2s,background-color .2s,box-shadow .2s;
+}
+.field textarea{min-height:130px;resize:vertical;}
+.field input::placeholder,.field textarea::placeholder{color:#93a4b0;}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:var(--accent);background:#fff;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent);
+}
+.form-note{font-size:.85rem;color:var(--ink-2);margin-top:.9rem;}
+
+/* ---------- footer ---------- */
+.site-footer{background:var(--navy-900);color:var(--ink-on-dark-2);padding-block:clamp(3rem,6vw,4.5rem) 2rem;}
+.footer-grid{display:grid;gap:2.25rem;grid-template-columns:1fr;}
+@media (min-width:780px){.footer-grid{grid-template-columns:1.6fr 1fr 1fr;}}
+.site-footer h4{font-family:var(--font-h);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:0 0 1rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem;}
+.site-footer a{color:var(--ink-on-dark-2);text-decoration:none;transition:color .18s;}
+.site-footer a:hover{color:#fff;}
+.footer-brand img{height:44px;margin-bottom:1rem;}
+.footer-bottom{
+  margin-top:2.75rem;padding-top:1.5rem;border-top:1px solid var(--line-dark);
+  display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space-between;font-size:.87rem;
+}
+
+/* ---------- sticky mobile action bar ---------- */
+.action-bar{
+  position:fixed;inset:auto 0 0;z-index:90;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;
+  padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));
+  background:rgba(14,34,45,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line-dark);
+}
+@media (min-width:1000px){.action-bar{display:none;}}
+body{padding-bottom:74px;}
+@media (min-width:1000px){body{padding-bottom:0;}}
+
+/* ---------- reveal ---------- */
+/* containers no longer hide — individual elements animate instead */
+.rv{opacity:1;transform:none;}
+/* element reveals — slide in from the sides / up, staggered */
+.re{opacity:0;transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1);transition-delay:var(--d,0s);will-change:opacity,transform;}
+.re--l{transform:translateX(-52px);}
+.re--r{transform:translateX(52px);}
+.re--u{transform:translateY(30px);}
+.re.in{opacity:1;transform:none;}
+@media (max-width:700px){.re--l{transform:translateX(-28px);}.re--r{transform:translateX(28px);}}
+@media (prefers-reduced-motion:reduce){.re,.rv{opacity:1!important;transform:none!important;}}
+
+/* ---------- placeholder marker for missing imagery ---------- */
+.slot{
+  border:2px dashed color-mix(in srgb,var(--accent) 55%,var(--line));
+  border-radius:var(--r);padding:1.5rem;background:var(--accent-soft);
+  font-size:.92rem;color:var(--ink-2);
+}
+.slot strong{display:block;font-family:var(--font-h);color:var(--ink);margin-bottom:.35rem;}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#main">
+      <img src="assets/img/logo.png" alt="ProEko Consulting" width="165" height="79">
+      <span class="brand__txt">ProEko Consulting</span>
+    </a>
+    <nav class="nav" aria-label="Główna nawigacja"><a href="#main">Strona główna</a><a href="#o-nas">O nas</a><a href="#galeria">Galeria</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="btn btn--primary btn--sm header-cta" href="#kontakt">Bezpłatna wycena</a>
+    <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobileNav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div class="mobile-nav__top">
+    <img src="assets/img/logo.png" alt="ProEko Consulting" height="42" style="height:42px;width:auto">
+    <button class="burger" id="burgerClose" aria-label="Zamknij menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <a class="mn-link" href="#main">Strona główna</a><a class="mn-link" href="#o-nas">O nas</a><a class="mn-link" href="#galeria">Galeria</a><a class="mn-link" href="#kontakt">Kontakt</a>
+  <a class="btn btn--primary" href="#kontakt">Bezpłatna wycena</a>
+</div>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero__media"><img src="assets/img/budowlanka/hero-1.jpg" alt="Ekipa budowlana przy pracy na placu budowy" class="is-active"><img src="assets/img/budowlanka/hero-2.jpg" alt="Budynek w trakcie prac konstrukcyjnych" loading="lazy"><img src="assets/img/budowlanka/hero-3.jpg" alt="Wnętrze budynku w trakcie wykończenia" loading="lazy"></div>
+    <div class="hero__scrim"></div>
+    <div class="wrap hero__inner">
+      <p class="hero__intro">Od ponad 15 lat realizujemy remonty i wykończenia na Pomorzu Zachodnim — łącząc najwyższą jakość, rzetelność i doświadczenie.</p>
+      <div class="hero__bottom">
+        <h1>ProEko<br><span class="accent">Consulting</span></h1>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#zakres">Poznaj nasze usługi <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="section" id="o-nas">
+    <div class="wrap">
+      <div class="split rv">
+        <div>
+          <p class="eyebrow">O nas</p>
+          <h2>Nasz cel</h2>
+          <p style="margin-top:1.1rem;font-size:1.075rem;color:var(--ink-2)">Celem firmy jest zapewnienie najwyższej jakości usług budowlanych naszym klientom, tak aby satysfakcja była również zawsze najwyższej jakości.</p>
+          <div class="grid" style="margin-top:2rem;gap:1.5rem">
+            <div class="value"><span class="value__ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Rzetelność</h3><p>Ustalony zakres i termin są wiążące. Każdy etap prac potwierdzamy na piśmie przed rozpoczęciem.</p></div></div>
+            <div class="value"><span class="value__ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.2 14-1.4 7L12 18.5 17.2 21l-1.4-7"/></svg></span><div><h3>Doświadczenie</h3><p>Kilkanaście lat realizacji na Pomorzu Zachodnim — od remontów mieszkań po termomodernizację całych budynków.</p></div></div>
+            <div class="value"><span class="value__ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></span><div><h3>Satysfakcja</h3><p>Odbiór prac następuje dopiero wtedy, gdy efekt odpowiada ustaleniom. Poprawki w ramach ceny.</p></div></div>
+          </div>
+        </div>
+        <div class="split__media">
+          <img src="assets/img/budowlanka/galeria.jpg" alt="Budynek mieszkalny w trakcie budowy" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="zakres">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">Zakres prac</p>
+        <h2>Poznaj nasze usługi</h2>
+      </div>
+      <div class="grid grid--3 rv">
+        <article class="svc">
+          <div class="svc__media"><img src="assets/img/budowlanka/malarstwo.jpg" alt="Malarz nakładający farbę na ścianę" loading="lazy"><span class="svc__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="6" rx="1.5"/><path d="M16 7h3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-7v3"/><rect x="10" y="16" width="4" height="5" rx="1"/></svg></span></div>
+          <div class="svc__body"><h3>Malarstwo</h3><p>Przygotowanie podłoża, gładzie i malowanie wnętrz oraz elewacji. Dobieramy farby pod odporność na wilgoć i ścieranie.</p><a class="link-arrow" href="#galeria">Przejdź do galerii <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
+        <article class="svc">
+          <div class="svc__media"><img src="assets/img/budowlanka/elektryka.jpg" alt="Elektryk podłączający przewody w rozdzielnicy" loading="lazy"><span class="svc__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg></span></div>
+          <div class="svc__body"><h3>Elektryka</h3><p>Nowe instalacje i wymiana starych, rozdzielnice, oświetlenie oraz pomiary odbiorcze z protokołem.</p><a class="link-arrow" href="#galeria">Przejdź do galerii <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
+        <article class="svc">
+          <div class="svc__media"><img src="assets/img/budowlanka/hydraulika.jpg" alt="Instalacja rur wodociągowych" loading="lazy"><span class="svc__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7 6.8 8.6a7.2 7.2 0 1 0 10.4 0z"/></svg></span></div>
+          <div class="svc__body"><h3>Hydraulika</h3><p>Instalacje wodno-kanalizacyjne, ogrzewanie podłogowe, wymiana pionów i biały montaż.</p><a class="link-arrow" href="#galeria">Przejdź do galerii <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
+        <article class="svc">
+          <div class="svc__media"><img src="assets/img/budowlanka/termomodernizacja.jpg" alt="Rusztowanie przy ocieplanej elewacji budynku" loading="lazy"><span class="svc__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4.5 4.5 0 1 0 4 0z"/><path d="M12 9v6"/></svg></span></div>
+          <div class="svc__body"><h3>Termomodernizacja</h3><p>Ocieplenie ścian i stropodachów, wymiana stolarki oraz dokumentacja niezbędna do rozliczenia dofinansowania.</p><a class="link-arrow" href="#galeria">Przejdź do galerii <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
+        <article class="svc">
+          <div class="svc__media"><img src="assets/img/budowlanka/remonty.jpg" alt="Dom po zakończonym remoncie" loading="lazy"><span class="svc__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5 4 4M17 3l4 4-3 3-4-4z"/><path d="m13.5 6.5-9 9a2.1 2.1 0 0 0 3 3l9-9"/></svg></span></div>
+          <div class="svc__body"><h3>Remonty</h3><p>Kompleksowe remonty mieszkań i domów prowadzone przez jedną ekipę, z jednym harmonogramem i jedną fakturą.</p><a class="link-arrow" href="#galeria">Przejdź do galerii <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
+        <article class="svc">
+          <div class="svc__media"><img src="assets/img/budowlanka/wykonczeniowe.jpg" alt="Układanie płytek ceramicznych na ścianie" loading="lazy"><span class="svc__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"/></svg></span></div>
+          <div class="svc__body"><h3>Prace wykończeniowe</h3><p>Płytki, panele, sufity podwieszane i zabudowy g-k — wykończenie doprowadzone do stanu pod klucz.</p><a class="link-arrow" href="#galeria">Przejdź do galerii <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="galeria">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">Realizacje</p>
+        <h2>Galeria</h2>
+      </div>
+      <div class="gallery rv"><figure><img src="assets/img/budowlanka/galeria.jpg" alt="Budynek mieszkalny w trakcie budowy" loading="lazy"><figcaption>Budownictwo</figcaption></figure><figure><img src="assets/img/budowlanka/malarstwo.jpg" alt="Malowanie ściany wewnętrznej" loading="lazy"><figcaption>Malarstwo</figcaption></figure><figure><img src="assets/img/budowlanka/elektryka.jpg" alt="Prace przy instalacji elektrycznej" loading="lazy"><figcaption>Elektryka</figcaption></figure><figure><img src="assets/img/budowlanka/hydraulika.jpg" alt="Montaż instalacji hydraulicznej" loading="lazy"><figcaption>Hydraulika</figcaption></figure><figure><img src="assets/img/budowlanka/termomodernizacja.jpg" alt="Ocieplanie elewacji z rusztowania" loading="lazy"><figcaption>Termomodernizacja</figcaption></figure><figure><img src="assets/img/budowlanka/remonty.jpg" alt="Dom po zakończonym remoncie" loading="lazy"><figcaption>Remonty</figcaption></figure><figure><img src="assets/img/budowlanka/wykonczeniowe.jpg" alt="Układanie płytek podczas prac wykończeniowych" loading="lazy"><figcaption>Prace wykończeniowe</figcaption></figure></div>
+      <div class="slot rv" style="margin-top:1.5rem">
+        <strong>Do podmiany na zdjęcia własnych realizacji</strong>
+        Kafelki korzystają obecnie z tych samych zdjęć co sekcja usług. Zdjęcia rzeczywistych realizacji (z lokalizacją i datą) to najmocniejszy element budujący zaufanie na stronach firm budowlanych.
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="callout rv">
+        <div>
+          <h3>Termomodernizacja z dofinansowaniem</h3>
+          <p>Przygotowujemy dokumentację niezbędną do rozliczenia dofinansowania — ocieplenie ścian i stropodachów oraz wymiana stolarki w jednym zleceniu.</p>
+        </div>
+        <a class="btn btn--dark" href="#kontakt">Zapytaj o wycenę <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="section section--navy" id="kontakt">
+  <div class="wrap">
+    <div class="head head--center">
+      <p class="eyebrow">Napisz lub zadzwoń</p>
+      <h2>Kontakt</h2>
+      <p>Opisz zakres prac — odezwiemy się z bezpłatną wyceną i terminem realizacji.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <ul class="contact-list">
+          <li>
+            <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><dt>Adres</dt><div>Ulica<br>00-000 Szczecin</div></div>
+          </li>
+          <li>
+            <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+            <div><dt>E-mail</dt><a href="mailto:adres@email.com">adres@email.com</a></div>
+          </li>
+          <li>
+            <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <div><dt>Telefon</dt><a href="tel:+48000000000">+48 000 000 000</a></div>
+          </li>
+          <li>
+            <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><dt>Zapytania</dt><div>Odpowiadamy w ciągu jednego dnia roboczego</div></div>
+          </li>
+        </ul>
+        <div class="socials">
+          <a href="https://www.facebook.com/" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+          <a href="https://www.instagram.com/" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4 1 .5.4.8.8 1 1.4.2.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-1 1.4-.4.5-.8.8-1.4 1-.4.2-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-1-.5-.4-.8-.8-1-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 1-1.4.4-.5.8-.8 1.4-1 .4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3zm0 11A4.3 4.3 0 1 1 16.3 12 4.3 4.3 0 0 1 12 16.3zm6.9-11.2a1.6 1.6 0 1 1-1.6-1.6 1.6 1.6 0 0 1 1.6 1.6z"/></svg></a>
+          <a href="https://twitter.com/" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 3h3.2l-7 8 8.3 10h-6.5l-5-6.2-5.8 6.2H1.5l7.5-8.6L1 3h6.6l4.6 5.7zm-1.1 16.1h1.8L7.7 4.8H5.8z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3 style="margin-bottom:1.25rem">Napisz do nas</h3>
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="post">
+          <input type="hidden" name="obszar" value="Strefa budowlana">
+          <div class="form-grid">
+            <div class="field"><label for="imie">Imię</label><input id="imie" name="imie" type="text" placeholder="Jan" required></div>
+            <div class="field"><label for="nazwisko">Nazwisko</label><input id="nazwisko" name="nazwisko" type="text" placeholder="Kowalski" required></div>
+            <div class="field"><label for="email">Adres e-mail</label><input id="email" name="email" type="email" placeholder="jan@example.com" required></div>
+            <div class="field"><label for="telefon">Numer telefonu</label><input id="telefon" name="telefon" type="tel" placeholder="600 000 000"></div>
+            <div class="field full"><label for="wiadomosc">Twoja wiadomość</label><textarea id="wiadomosc" name="wiadomosc" placeholder="Opisz zakres prac, metraż i planowany termin." required></textarea></div>
+          </div>
+          <button class="btn btn--primary" type="submit" style="margin-top:1.25rem">Wyślij zapytanie <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="form-note">Formularz wymaga podłączenia — podmień <code>YOUR_FORM_ID</code> na własny identyfikator Formspree.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/logo.png" alt="ProEko Consulting">
+        <p>Instalacje fotowoltaiczne oraz usługi budowlane i wykończeniowe w Szczecinie i okolicach. Dwie specjalizacje, jeden zespół.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+          <a href="https://www.instagram.com/" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4 1 .5.4.8.8 1 1.4.2.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-1 1.4-.4.5-.8.8-1.4 1-.4.2-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-1-.5-.4-.8-.8-1-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 1-1.4.4-.5.8-.8 1.4-1 .4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3zm0 11A4.3 4.3 0 1 1 16.3 12 4.3 4.3 0 0 1 12 16.3zm6.9-11.2a1.6 1.6 0 1 1-1.6-1.6 1.6 1.6 0 0 1 1.6 1.6z"/></svg></a>
+          <a href="https://twitter.com/" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 3h3.2l-7 8 8.3 10h-6.5l-5-6.2-5.8 6.2H1.5l7.5-8.6L1 3h6.6l4.6 5.7zm-1.1 16.1h1.8L7.7 4.8H5.8z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Nawigacja</h4>
+        <ul><li><a href="#o-nas">O nas</a></li><li><a href="#zakres">Usługi</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li>Ulica<br>00-000 Szczecin</li>
+          <li><a href="mailto:adres@email.com">adres@email.com</a></li>
+          <li><a href="tel:+48000000000">+48 000 000 000</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ProEko Consulting</span>
+      <span>Designed by Patryk &amp; Piotr</span>
+    </div>
+  </div>
+</footer>
+
+<div class="action-bar">
+  <a class="btn btn--ghost btn--sm" href="tel:+48000000000"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Zadzwoń</a>
+  <a class="btn btn--primary btn--sm" href="#kontakt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg> Wyceń</a>
+</div>
+
+<script>
+(function(){
+  var h=document.getElementById('siteHeader');
+  var onScroll=function(){h.classList.toggle('is-stuck',window.scrollY>24);};
+  onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+  var mn=document.getElementById('mobileNav'),b=document.getElementById('burger'),bc=document.getElementById('burgerClose');
+  function setMenu(open){mn.classList.toggle('is-open',open);mn.setAttribute('aria-hidden',String(!open));
+    b.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':'';}
+  b.addEventListener('click',function(){setMenu(!mn.classList.contains('is-open'));});
+  bc.addEventListener('click',function(){setMenu(false);});
+  mn.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false);});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  var rail=document.querySelector('.hero__rail');
+  if(rail){
+    var imgs=document.querySelectorAll('.hero__media img');
+    var btns=rail.querySelectorAll('button');
+    var idx=0,timer;
+    function go(n){idx=n%imgs.length;
+      imgs.forEach(function(im,k){im.classList.toggle('is-active',k===idx);});
+      btns.forEach(function(bt,k){bt.setAttribute('aria-selected',String(k===idx));});}
+    btns.forEach(function(bt,k){bt.addEventListener('click',function(){go(k);restart();});});
+    function restart(){clearInterval(timer);timer=setInterval(function(){go(idx+1);},6000);}
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)restart();
+  }
+
+  // ---- element reveals: slide from sides, staggered per section ----
+  // [selector, direction (l|r|u|alt), stagger step ms, base delay ms]
+  var rules=[
+    ['.hero__intro','r',0,0],
+    ['.hero h1','l',0,120],
+    ['.hero__bottom .hero__actions','u',0,260],
+    ['#o-nas .split > div:first-child','l',0,0],
+    ['#o-nas .split__media','r',0,80],
+    ['#o-nas .value','l',110,0],
+    ['#zakres .head','l',0,0],
+    ['#zakres .svc','alt',90,0],
+    ['#galeria .head','l',0,0],
+    ['#galeria .gallery figure','alt',80,0],
+    ['#galeria .slot','u',0,0],
+    ['.callout','u',0,0],
+    ['#kontakt .head','l',0,0],
+    ['#kontakt .contact-list li','l',90,0],
+    ['#kontakt .socials','l',0,300],
+    ['#kontakt .form-card','r',0,0]
+  ];
+  rules.forEach(function(r){
+    var els=document.querySelectorAll(r[0]);
+    Array.prototype.forEach.call(els,function(el,i){
+      var dir=r[1]==='alt'?(i%2?'r':'l'):r[1];
+      el.classList.add('re','re--'+dir);
+      var d=(r[3]||0)+i*(r[2]||0);
+      if(d) el.style.setProperty('--d',d+'ms');
+    });
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.re').forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>

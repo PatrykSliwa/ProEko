@@ -1,0 +1,93 @@
+/* Site navigation. Previously duplicated between Budowlanka/style.css and
+   Tytulowa/style.css, with two separate `.navbar { }` blocks in the former. */
+
+.site-nav {
+  background-color: var(--brand-navy);
+  min-height: var(--nav-height);
+  padding-block: var(--space-xs);
+  transition: min-height 0.2s ease;
+}
+
+.site-nav .navbar-brand {
+  color: var(--text-on-dark);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  transition: font-size 0.2s ease;
+}
+
+.site-nav .navbar-brand:hover,
+.site-nav .navbar-brand:focus-visible {
+  color: var(--text-on-dark);
+}
+
+.site-nav .navbar-brand img {
+  height: 40px;
+  width: auto;
+}
+
+.site-nav .nav-link {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--text-on-dark-muted);
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible {
+  color: var(--text-on-dark);
+}
+
+/* Marks the page you are currently on. */
+.site-nav .nav-link[aria-current="page"] {
+  color: var(--text-on-dark);
+  box-shadow: inset 0 -2px 0 var(--brand-accent);
+}
+
+.site-nav .navbar-nav {
+  gap: 0.25rem;
+}
+
+/* Toggled by assets/js/navbar.js once the page is scrolled past 80px.
+   The original assigned element.style.height / .fontSize directly from JS. */
+.site-nav.is-compact {
+  min-height: var(--nav-height-compact);
+}
+
+.site-nav.is-compact .navbar-brand {
+  font-size: 1.25rem;
+}
+
+/* The navbar is fixed, so content needs to clear it. */
+body {
+  padding-top: var(--nav-height);
+}
+
+@media (min-width: 992px) {
+  .site-nav .nav-link {
+    padding-inline: 0.9rem;
+  }
+}
+
+/* Collapsed menu on small screens: give the dropdown a readable backdrop
+   instead of letting it sit over page content. */
+@media (max-width: 991.98px) {
+  .site-nav .navbar-collapse {
+    background-color: var(--brand-navy);
+    padding: var(--space-sm) 0;
+  }
+
+  .site-nav .navbar-nav {
+    gap: 0.5rem;
+  }
+}
+
+/* The search box lived inside <ul class="navbar-nav">, which is invalid --
+   a <ul> may only contain <li>. It is a sibling of the list now. */
+.site-nav .nav-search {
+  gap: 0.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .site-nav .nav-search {
+    padding-top: var(--space-sm);
+  }
+}

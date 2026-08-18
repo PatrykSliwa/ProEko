@@ -1,0 +1,86 @@
+/* index.html — the chooser page. */
+
+.landing-hero {
+  background: var(--brand-navy);
+  color: var(--text-on-dark);
+  padding-block: var(--space-xl) var(--space-lg);
+  text-align: center;
+}
+
+/* On the navy hero the darkened accent would be too dark; the original
+   value gives 3.4:1 here, which clears the large-text bar for an <h1>. */
+.landing-hero .accent {
+  color: var(--brand-accent);
+}
+
+.landing-lead {
+  color: var(--text-on-dark-muted);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  max-width: 40ch;
+  margin: var(--space-sm) auto 0;
+}
+
+.landing-choices {
+  padding-block: var(--space-lg) var(--space-xl);
+}
+
+.choice-card {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.choice-card:hover,
+.choice-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.24);
+  color: inherit;
+}
+
+.choice-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.choice-card-body {
+  display: block;
+  padding: var(--space-md);
+}
+
+.choice-card-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.choice-card-text {
+  display: block;
+  margin-top: var(--space-xs);
+  line-height: 1.6;
+}
+
+.choice-card-cta {
+  display: inline-block;
+  margin-top: var(--space-sm);
+  font-weight: 600;
+  color: var(--brand-accent-text);
+}
+
+.choice-card:hover .choice-card-cta i,
+.choice-card:focus-visible .choice-card-cta i {
+  transform: translateX(4px);
+}
+
+.choice-card-cta i {
+  transition: transform 0.2s ease;
+}

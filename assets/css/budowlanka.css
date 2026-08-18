@@ -1,0 +1,236 @@
+/* budowlanka.html
+
+   The original stylesheet positioned this page entirely with pixel offsets:
+   .wrap-tytul was width: 1300px, .h1-tytul sat at `bottom: 450px; left: 450px`,
+   .col-zakres at `left: 470px; bottom: 400px`, and .img-zakres at
+   `margin-left: 633.5px`. Below roughly 1330px the page came apart. Every one
+   of those rules is replaced here by grid/flex flow. */
+
+/* --- Hero -------------------------------------------------------------- */
+
+.bud-hero {
+  background-color: var(--brand-navy);
+  color: var(--text-on-dark);
+  padding-block: var(--space-lg);
+}
+
+.bud-hero-text h1 {
+  color: var(--text-on-dark);
+}
+
+.bud-hero-text p {
+  color: var(--text-on-dark-muted);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  margin-block: var(--space-sm) var(--space-md);
+}
+
+@media (min-width: 992px) {
+  .bud-hero-text {
+    text-align: right;
+  }
+}
+
+.bud-hero .carousel img {
+  border-radius: var(--radius);
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* --- Goal -------------------------------------------------------------- */
+
+.bud-goal {
+  padding-block: var(--space-xl);
+  text-align: center;
+}
+
+.bud-goal hr {
+  width: min(70%, 700px);
+  margin-inline: auto;
+  border: 0;
+  border-top: 1px solid var(--brand-navy);
+  opacity: 0.4;
+}
+
+.bud-goal .section-heading {
+  margin-block: var(--space-md) var(--space-sm);
+  font-weight: 700;
+}
+
+.bud-goal p {
+  max-width: 60ch;
+  margin: 0 auto var(--space-md);
+}
+
+/* --- Value cards ------------------------------------------------------- */
+
+.bud-values {
+  background-color: var(--brand-navy);
+  padding-block: var(--space-lg);
+}
+
+.value-card {
+  height: 100%;
+  background-color: var(--surface-alt);
+  color: var(--brand-navy);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.value-card i {
+  color: var(--brand-accent-text);
+  margin-bottom: var(--space-sm);
+}
+
+.value-card h3 {
+  font-weight: 700;
+}
+
+/* The original staggered these three cards with `left: 170px; bottom: 70px`
+   and friends, which is layout-affecting. A transform keeps the effect
+   without letting it push anything off-screen, and only above lg. */
+@media (min-width: 992px) {
+  .bud-values .col-md-4:nth-child(1) .value-card {
+    transform: translateY(-1.5rem);
+  }
+
+  .bud-values .col-md-4:nth-child(3) .value-card {
+    transform: translateY(1.5rem);
+  }
+}
+
+/* --- Services tabs ----------------------------------------------------- */
+
+.bud-services {
+  padding-block: var(--space-xl);
+}
+
+.services-layout {
+  background-color: var(--brand-navy);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 992px) {
+  .services-layout {
+    grid-template-columns: minmax(240px, 1fr) 2fr;
+    align-items: start;
+  }
+}
+
+.services-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.services-tabs button {
+  background: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  color: var(--text-on-dark-muted);
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2vw, 1.75rem);
+  text-align: left;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.services-tabs button:hover {
+  color: var(--text-on-dark);
+  text-decoration: underline;
+}
+
+/* Replaces the jQuery that wrote text-decoration via $(this).css(). */
+.services-tabs button[aria-selected="true"] {
+  color: var(--text-on-dark);
+  border-left-color: var(--brand-accent);
+  font-weight: 700;
+}
+
+.services-panels [role="tabpanel"] {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  color: var(--text-on-dark);
+}
+
+@media (min-width: 768px) {
+  .services-panels [role="tabpanel"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.services-panels img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.service-copy h3 {
+  font-weight: 700;
+}
+
+.service-copy p {
+  color: var(--text-on-dark-muted);
+  margin-block: var(--space-sm);
+}
+
+/* --- Gallery ----------------------------------------------------------- */
+
+.bud-gallery {
+  padding-block: var(--space-lg) var(--space-xl);
+}
+
+.bud-gallery .swiper-container {
+  padding-block: var(--space-md) var(--space-lg);
+}
+
+.bud-gallery .swiper-slide {
+  width: 300px;
+  background-color: var(--brand-navy);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.bud-gallery .swiper-slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+}
+
+.bud-gallery .swiper-slide h3 {
+  color: var(--text-on-dark);
+  text-align: center;
+  font-size: 1.25rem;
+  margin: 0;
+  padding: var(--space-sm);
+}
+
+.bud-gallery .swiper-pagination-bullet-active {
+  background: var(--brand-accent);
+}
+
+/* --- Buttons ----------------------------------------------------------- */
+
+.btn-brand-light {
+  background-color: transparent;
+  border: 2px solid var(--text-on-dark-muted);
+  color: var(--text-on-dark);
+}
+
+.btn-brand-light:hover,
+.btn-brand-light:focus-visible {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: var(--text-on-dark);
+}

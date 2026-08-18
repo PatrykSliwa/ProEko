@@ -1,0 +1,120 @@
+/* fotowoltaika.html
+   Replaces the float + fixed-pixel layout of the original styles.css
+   (.title-image was locked to 640x430, .oferta* to width: 60% with float). */
+
+.intro {
+  padding-block: var(--space-lg);
+}
+
+.intro-text {
+  color: var(--brand-indigo);
+}
+
+.intro-lead {
+  padding-block: var(--space-sm);
+  font-size: 1.05rem;
+}
+
+.intro-carousel img {
+  border-radius: 30px;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* Bootstrap's default indicators/controls are white; the intro sits on a
+   light background, so darken them enough to be visible. */
+.intro-carousel .carousel-control-prev-icon,
+.intro-carousel .carousel-control-next-icon {
+  filter: invert(1) grayscale(1);
+}
+
+.intro-carousel .carousel-indicators [data-bs-target] {
+  background-color: var(--brand-navy);
+}
+
+/* --- Offers ------------------------------------------------------------ */
+
+.offers {
+  background-color: var(--surface-raised);
+  padding-block: var(--space-lg) var(--space-xl);
+}
+
+.offers-intro {
+  text-align: center;
+  color: var(--brand-indigo);
+  margin-bottom: var(--space-xl);
+}
+
+.offers-intro hr {
+  width: min(60%, 700px);
+  margin-inline: auto;
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.35;
+}
+
+.offers-intro .section-heading {
+  color: var(--brand-indigo);
+  margin-block: var(--space-md) var(--space-xs);
+}
+
+.offers-intro p {
+  margin-bottom: var(--space-md);
+}
+
+.offer {
+  margin-bottom: var(--space-xl);
+  color: var(--brand-indigo);
+}
+
+.offer:last-child {
+  margin-bottom: 0;
+}
+
+.offer img {
+  width: 100%;
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.offer h3 {
+  font-weight: 700;
+}
+
+.offer h3 i {
+  margin-right: 0.6rem;
+  color: var(--brand-accent);
+}
+
+.offer p {
+  margin-block: var(--space-sm);
+}
+
+/* --- Buttons ----------------------------------------------------------- */
+
+.btn-brand {
+  background-color: var(--brand-navy);
+  border: 2px solid var(--brand-navy);
+  color: var(--text-on-dark);
+}
+
+.btn-brand:hover,
+.btn-brand:focus-visible {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: var(--text-on-dark);
+}
+
+.btn-brand-outline {
+  background-color: transparent;
+  border: 2px solid var(--brand-navy);
+  color: var(--brand-navy);
+}
+
+.btn-brand-outline:hover,
+.btn-brand-outline:focus-visible {
+  background-color: var(--brand-navy);
+  color: var(--text-on-dark);
+}

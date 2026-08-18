@@ -1,0 +1,123 @@
+/* Design tokens + base styles shared by every page.
+   Load this first, before any page stylesheet. */
+
+:root {
+  /* Palette. These hex values were repeated as literals throughout the
+     original stylesheets; they are defined once here. */
+  --brand-navy: #204051;
+  --brand-deep: #0f3959;
+  /* The brand accent reaches only 3.2:1 on white, which is fine for headings
+     (large text needs 3:1) and for decoration, but fails the 4.5:1 bar for
+     body-sized text. --brand-accent-text is the same hue darkened until it
+     clears 4.5:1 on both light surfaces; use it for anything small. */
+  --brand-accent: #cc7972;
+  --brand-accent-text: #b94c43;
+  --brand-indigo: #48466d;
+
+  --surface: #f5f5f5;
+  --surface-alt: #eeeeee;
+  --surface-raised: #ffffff;
+
+  --text: #1f2933;
+  --text-on-dark: #ffffff;
+  /* Deliberately a solid colour rather than white at opacity: 0.5, which is
+     what the original used and which failed contrast against --brand-deep. */
+  --text-on-dark-muted: #c3d0da;
+
+  --border-muted: #77808a;
+
+  --font-heading: "Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+
+  --radius: 15px;
+  --shadow-card: 0 10px 18px rgba(0, 0, 0, 0.18);
+  --shadow-panel: 0 20px 20px rgba(0, 0, 0, 0.2);
+
+  --nav-height: 95px;
+  --nav-height-compact: 60px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  /* The original set overflow-x: hidden in places to mask fixed-width
+     layouts. The widths are fixed properly instead, so nothing is clipped. */
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+/* Fluid headings. Replaces hard-coded sizes like font-size: 130px, which
+   overflowed every viewport narrower than the desktop it was authored on. */
+h1 {
+  font-size: clamp(2.25rem, 7vw, 6rem);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4.5vw, 3.5rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 400;
+}
+
+p {
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Accent word used inline in headings, e.g. "Stwórzmy lepszą przyszłość <em>razem</em>."
+   Defaults to the light-background value; dark sections override it. */
+.accent {
+  color: var(--brand-accent-text);
+  font-style: inherit;
+}
+
+.section-heading {
+  color: var(--brand-navy);
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+
+/* Every interactive element needs a visible focus ring. The original set
+   `outline: none` on form fields and never replaced it. */
+:focus-visible {
+  outline: 3px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
